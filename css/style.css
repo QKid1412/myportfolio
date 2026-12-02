@@ -662,6 +662,14 @@ html[data-skin="arcade"] .side-meta { font-size: .5rem; letter-spacing: .02em; }
 html[data-skin="arcade"] .side h3 { font-size: 1rem; line-height: 1.5; }
 html[data-skin="editorial"] .side h3 { font-weight: 900; text-transform: uppercase; font-variation-settings: "wdth" 120; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .side p { color: var(--muted); }
+.side .chips { margin-top: 2px; }
+.live-dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--accent-3); vertical-align: 1px; animation: ping 1.8s ease-out infinite; }
+html[data-skin="arcade"] .live-dot { border-radius: 0; }
+
+.skill-past { grid-column: 1 / -1; }
+.skill-note { color: var(--muted); font-size: .92rem; margin-top: -6px; }
+.skill-past .chips li { background: transparent; border: 1px dashed var(--line); color: var(--muted); box-shadow: none; }
+html[data-skin="editorial"] .skill-past .chips li { border: 1.5px dashed var(--line); }
 .side .link { margin-top: auto; }
 
 .archive { margin-top: clamp(56px, 8vw, 96px); }

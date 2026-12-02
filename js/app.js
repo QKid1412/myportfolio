@@ -422,7 +422,12 @@
         arg = (arg || '').replace(/\/$/, '');
         if (!arg || arg === '.' || arg === '~') return line(FILES);
         if (arg === 'work') return line('kafka-integration/  scheduling-module/  perf-10s-to-1s/  rules-engine/  planning-grid/  third-party-feed/  releases-go-live/');
-        if (arg === 'side-projects') return line('vibe-deploy/  git-contribution-analyzer/');
+        if (arg === 'side-projects') {
+          line('starry-soul/  bean-bean-bam/  vibe-deploy/  git-contribution-analyzer/');
+          linkLine('live: starrysoul.vercel.app', 'https://starrysoul.vercel.app');
+          linkLine('live: bean-bean-bam.vercel.app', 'https://bean-bean-bam.vercel.app');
+          return;
+        }
         if (arg === 'archive') return line('flappy-rocket/  kinematics/  draw-and-guess/  image-to-sound/  2048/  rails-app/');
         line('ls: cannot access \'' + arg + '\': No such file or directory', 'ln-warn');
       },
@@ -439,7 +444,7 @@
           line('2017-01..04    Software Developer Co-op    Colligo Networks');
           line('2010..2014     BBA                         Jilin University');
         } else if (arg === 'skills.json') {
-          line('{\n  "languages": ["C#", "TypeScript", "JavaScript", "SQL"],\n  "backend":   [".NET", "ASP.NET Core", "EF Core", "SQL Server", "Kafka"],\n  "frontend":  ["Angular", "RxJS"],\n  "cloud":     ["Azure App Service", "Azure Functions", "xUnit"]\n}');
+          line('{\n  "languages": ["C#", "TypeScript", "JavaScript", "SQL"],\n  "backend":   [".NET", "ASP.NET Core", "EF Core", "SQL Server", "Kafka"],\n  "frontend":  ["Angular", "RxJS"],\n  "cloud":     ["Azure App Service", "Azure Functions", "xUnit"],\n  "side_projects": ["Next.js", "React", "Three.js", "Python", "FastAPI", "PostgreSQL", "Supabase"],\n  "previously_used": ["Java", "WPF", "C++", "OpenGL", "Node.js", "MongoDB", "Ruby on Rails", "Jenkins"]\n}');
         } else if (arg === 'contact.sh') {
           line('#!/bin/sh\necho "mailto:amberqi1123@gmail.com"', 'ln-out');
         } else if (!arg) {
