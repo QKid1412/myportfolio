@@ -1,83 +1,594 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-skin="arcade" data-mode="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU"
-        crossorigin="anonymous">
-    <link rel="stylesheet" href="css/main.css">
-    <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.3.1.min.js"></script>
-    <title>Welcom To My Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amber Qi — Senior Software Engineer</title>
+  <meta name="description" content="Amber (Qingyun) Qi, senior full-stack software engineer. 7+ years building enterprise SaaS with C#/.NET, SQL Server, Angular and TypeScript: real-time integrations, scheduling systems, rules engines and production releases.">
+  <meta name="theme-color" content="#0f0c24">
+  <link rel="canonical" href="https://qkid1412.github.io/myportfolio/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Amber Qi — Senior Software Engineer">
+  <meta property="og:description" content="Real-time integrations, scheduling logic, rules engines — built end to end and taken all the way to production.">
+  <meta property="og:url" content="https://qkid1412.github.io/myportfolio/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Crect width='10' height='10' fill='%230f0c24'/%3E%3Crect x='4' y='1' width='2' height='1' fill='%23ff5fa8'/%3E%3Crect x='3' y='2' width='4' height='5' fill='%23f5f2ff'/%3E%3Crect x='4' y='3' width='2' height='2' fill='%2342f5c8'/%3E%3Crect x='2' y='6' width='1' height='2' fill='%23ff5fa8'/%3E%3Crect x='7' y='6' width='1' height='2' fill='%23ff5fa8'/%3E%3Crect x='4' y='7' width='2' height='2' fill='%23ffd23f'/%3E%3C/svg%3E">
+
+  <script>
+    /* Apply saved skin/mode before first paint so the page never flashes the wrong theme. */
+    (function () {
+      var d = document.documentElement, skins = ['arcade', 'radar', 'editorial', 'terminal'];
+      var s = null, m = null;
+      try {
+        var q = new URLSearchParams(location.search).get('skin');
+        s = skins.indexOf(q) > -1 ? q : localStorage.getItem('aq-skin');
+        m = localStorage.getItem('aq-mode');
+      } catch (e) {}
+      d.setAttribute('data-skin', skins.indexOf(s) > -1 ? s : 'arcade');
+      d.setAttribute('data-mode', m === 'light' || m === 'dark' ? m :
+        (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      d.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;600;800&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Qingyun Qi",
+    "alternateName": "Amber Qi",
+    "jobTitle": "Senior Software Engineer",
+    "url": "https://qkid1412.github.io/myportfolio/",
+    "sameAs": ["https://www.linkedin.com/in/amber-qi-119b03132/", "https://github.com/QKid1412"],
+    "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Simon Fraser University"}, {"@type": "CollegeOrUniversity", "name": "Jilin University"}],
+    "knowsAbout": ["C#", ".NET", "ASP.NET Core", "SQL Server", "Angular", "TypeScript", "Apache Kafka", "Microsoft Azure"]
+  }
+  </script>
 </head>
 
-<body id="bg-img" class="home-body">
-    <!--<div class="overlay"></div> -->
-    <header>
-        <div class="menu-btn">
-            <div class="btn-line"></div>
-            <div class="btn-line"></div>
-            <div class="btn-line"></div>
+<body>
+  <!-- Icon sprite (paths after Lucide, ISC licence) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-gamepad" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"/></symbol>
+      <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></symbol>
+      <symbol id="i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============================================================ HEADER -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Amber Qi, back to top">
+        <span class="brand-mark" aria-hidden="true">AQ</span>
+        <span class="brand-text">Amber Qi</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Sections">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="controls">
+        <div class="skins" role="radiogroup" aria-label="Choose a skin for the site">
+          <button type="button" role="radio" data-skin-set="arcade" aria-checked="true" title="Arcade skin">
+            <svg class="ic" aria-hidden="true"><use href="#i-gamepad"/></svg><span class="lbl">Arcade</span>
+          </button>
+          <button type="button" role="radio" data-skin-set="radar" aria-checked="false" tabindex="-1" title="Radar skin">
+            <svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg><span class="lbl">Radar</span>
+          </button>
+          <button type="button" role="radio" data-skin-set="editorial" aria-checked="false" tabindex="-1" title="Editorial skin">
+            <svg class="ic" aria-hidden="true"><use href="#i-type"/></svg><span class="lbl">Editorial</span>
+          </button>
+          <button type="button" role="radio" data-skin-set="terminal" aria-checked="false" tabindex="-1" title="Terminal skin">
+            <svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Terminal</span>
+          </button>
+        </div>
+        <button type="button" class="icon-btn mode-btn" aria-pressed="false" aria-label="Light mode" title="Toggle light / dark">
+          <svg class="ic ic-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="ic ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+          <svg class="ic ic-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="ic ic-close" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section id="top" class="hero" aria-labelledby="hero-name">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">
+            <span class="s-a">Player 1 · Ready</span>
+            <span class="s-r"><i class="pulse" aria-hidden="true"></i>Signal acquired · Tracking</span>
+            <span class="s-e">Portfolio — Vol. 2026</span>
+            <span class="s-t">Last login: today on ttys001</span>
+          </p>
+          <h1 class="hero-name" id="hero-name"><span class="first">Amber</span> <span class="last">Qi</span></h1>
+          <p class="hero-alias">Qingyun Qi · Senior Software Engineer</p>
+          <p class="hero-type">Programmer, gamer &amp; <span class="typewrite" data-words='["problem-solver","perfectionist","team player","bug hunter","night-owl debugger"]'>problem-solver</span></p>
+          <p class="hero-lede">I build the load-bearing parts of enterprise software — real-time integrations, scheduling logic, rules engines — and stay with them all the way to production.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#work">
+              <span class="s-a">Start campaign</span><span class="s-r">Inspect contacts</span><span class="s-e">Read the work</span><span class="s-t">./work --all</span>
+            </a>
+            <a class="btn" href="#contact">Say hello</a>
+          </div>
         </div>
 
-        <nav class="menu">
-            <div class="menu-branding">
-                <div class="avatar"></div>
+        <div class="hero-visual">
+          <!-- Arcade: player card -->
+          <div class="s-a">
+            <div class="player-card panel">
+              <div class="pc-head"><span>P1 · AMBER</span><span class="pc-lvl">LVL 7</span></div>
+              <div class="pc-sprite" aria-hidden="true"><div class="pixel-rocket" data-pixel="rocket"></div></div>
+              <dl class="pc-stats">
+                <div><dt>Class</dt><dd>Full-stack engineer</dd></div>
+                <div><dt>Main</dt><dd>C# / .NET · SQL Server</dd></div>
+                <div><dt>Off-hand</dt><dd>Angular · TypeScript</dd></div>
+                <div><dt>Special</dt><dd>Real-time integrations</dd></div>
+                <div><dt>Passive</dt><dd>Ships to production</dd></div>
+              </dl>
+              <div class="pc-xp" aria-label="7 plus years of experience">
+                <span>XP</span><span class="xp-bar" aria-hidden="true"><i style="--xp:.86"></i></span><span>7+ yrs</span>
+              </div>
+              <div class="pc-foot">
+                <span class="pc-ach"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> <b id="ach-count">0</b>/<span id="ach-total">7</span></span>
+                <button type="button" class="btn btn-primary btn-sm" data-play><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Press start</button>
+              </div>
             </div>
+          </div>
 
-            <ul class="menu-nav">
-                <li class="nav-item current">
-                    <a href="index.html" class="nav-link">
-                        Home
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="about.html" class="nav-link">
-                        About Me
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="work.html" class="nav-link">
-                        My Projects
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="contact.html" class="nav-link">
-                        Contact Me
-                    </a>
-                </li>
-            </ul>
-        </nav>
+          <!-- Radar: sonar scope -->
+          <div class="s-r">
+            <figure class="scope panel">
+              <div class="scope-frame"><canvas id="radar-canvas" aria-hidden="true"></canvas></div>
+              <figcaption class="scope-cap">
+                <span>Contacts on scope</span>
+                <span class="mono">C#/.NET · Angular · Kafka · Azure · SQL Server · TypeScript</span>
+              </figcaption>
+            </figure>
+          </div>
 
-    </header>
+          <!-- Editorial: table of contents -->
+          <div class="s-e">
+            <nav class="toc" aria-label="In this issue">
+              <p class="toc-title">In this issue</p>
+              <ol>
+                <li><a href="#about"><span>01</span>Profile</a></li>
+                <li><a href="#work"><span>02</span>Selected work</a></li>
+                <li><a href="#experience"><span>03</span>Experience</a></li>
+                <li><a href="#skills"><span>04</span>Toolkit</a></li>
+                <li><a href="#projects"><span>05</span>Side projects &amp; archive</a></li>
+                <li><a href="#contact"><span>06</span>Correspondence</a></li>
+              </ol>
+            </nav>
+          </div>
 
-    <main id="home">
-        <h1 class="name-heading">
-            Amber <span class="text-secondary">Qi</span>
-        </h1>
-        <h2 class="words-heading">
-            Programmer, Gamer & &nbsp;<a href="" class="typewrite" data-period="2000" data-type='[ "Perfectionist", "Realist", "Teamplayer", "Job Seeker." ]'>
-                <span class="wrap"></span>
-            </a>
-        </h2>
-        <div class="icons">
-            <a href="https://twitter.com/dumbdumbq">
-                <i class="fab fa-twitter fa-2x"></i>
-            </a>
-            <a href="https://www.facebook.com/amberqi1412">
-                <i class="fab fa-facebook fa-2x"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/amber-qi-119b03132/">
-                <i class="fab fa-linkedin fa-2x"></i>
-            </a>
-            <a href="https://github.com/QKid1412">
-                <i class="fab fa-github fa-2x"></i>
-            </a>
+          <!-- Terminal: interactive shell -->
+          <div class="s-t">
+            <div class="term panel" id="term">
+              <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>amber@portfolio: ~</span></div>
+              <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+              <form class="term-form" id="term-form" autocomplete="off">
+                <span class="prompt" aria-hidden="true">amber@portfolio:~$</span>
+                <label class="sr-only" for="term-in">Terminal command. Type help to list commands.</label>
+                <input id="term-in" name="cmd" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="go" placeholder="type help">
+              </form>
+            </div>
+          </div>
         </div>
-    </main>
+      </div>
 
-    <script src="js/main.js"></script>
+      <div class="wrap">
+        <ul class="stats">
+          <li><b data-count="7">7</b><b>+</b><span>years shipping enterprise software</span></li>
+          <li><b data-count="2300">2,300</b><b>+</b><span>commits to a global SaaS platform</span></li>
+          <li><b data-count="500">500</b><b>+</b><span>merged pull requests</span></li>
+          <li><b data-count="90">90</b><b>+</b><span>versioned releases in 18 months</span></li>
+        </ul>
+      </div>
+
+      <div class="marquee s-e" aria-hidden="true">
+        <div class="marquee-track">
+          <span>C# · .NET · ASP.NET Core · Entity Framework Core · SQL Server · Apache Kafka · Angular · RxJS · TypeScript · Azure Functions · App Service · xUnit ·&nbsp;</span>
+          <span>C# · .NET · ASP.NET Core · Entity Framework Core · SQL Server · Apache Kafka · Angular · RxJS · TypeScript · Azure Functions · App Service · xUnit ·&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-h">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">01</span>
+          <h2 id="about-h"><span class="s-a">Player profile</span><span class="s-r">Captain's log</span><span class="s-e">Profile</span><span class="s-t">cat about.md</span></h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="big">I'm a senior full-stack developer with seven-plus years of shipping enterprise web software — and the habit of following it into production.</p>
+            <p>Since 2020 I've been building a port management SaaS platform used by port authorities around the world: software where a scheduling bug isn't a red test, it's a ship waiting at anchor. I design features, write the code on both sides of the stack, review my teammates' work, run the deployments and sit on the customer calls when it goes live.</p>
+            <p>The route here wasn't straight. A business degree came first, then Computing Science at Simon Fraser University, where I fell for graphics, animation and game programming. That mix still shows: I like systems with real-world rules, and I like explaining them to the people who use them.</p>
+            <p>Off the clock: video games since the first time I touched a computer, basketball, cooking, books and films. What games and sports taught me — play as a team, stay relaxed to perform well, and accept that luck is real, so prepare for everything else.</p>
+          </div>
+
+          <aside class="perks panel reveal" aria-labelledby="perks-h">
+            <h3 id="perks-h"><span class="s-a">Perks unlocked</span><span class="s-r">Capabilities</span><span class="s-e">What I bring</span><span class="s-t">./strengths --verbose</span></h3>
+            <ul>
+              <li><b>End-to-end ownership</b><span>Design, build, deploy, support in production — and talk to the customer.</span></li>
+              <li><b>Integrations</b><span>Event streams, third-party APIs and external systems that have to agree with ours.</span></li>
+              <li><b>Technical leadership</b><span>Feature architecture, phased design proposals, code review and mentoring.</span></li>
+              <li><b>Full-stack range</b><span>Seven years each of C#/.NET with SQL Server and of Angular with TypeScript.</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ WORK -->
+    <section id="work" class="section alt" aria-labelledby="work-h">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">02</span>
+          <h2 id="work-h"><span class="s-a">Bosses defeated</span><span class="s-r">Tracked contacts</span><span class="s-e">Selected work</span><span class="s-t">ls ./work</span></h2>
+          <p class="sec-sub">Professional work from a commercial product, described without client or product specifics. The engineering is real; the names are withheld.</p>
+        </header>
+
+        <div class="cases">
+          <article class="case panel reveal">
+            <div class="case-top"><span class="case-idx" aria-hidden="true"></span><span class="case-tag">Backend · Event-driven</span></div>
+            <h3>A real-time integration layer</h3>
+            <p class="case-hook">A major customer needed one of the platform's major components kept in step with their own systems — continuously, not in nightly batches.</p>
+            <dl class="case-body">
+              <dt>Built</dt><dd>As sole author, a reusable Apache Kafka layer in C#/.NET: hosted consumer, producer, a topic-handler abstraction so new event types plug in cleanly, and TLS against a private certificate authority.</dd>
+              <dt>Result</dt><dd>Near real-time sync with the customer, shipped with xUnit tests, and a foundation the next integration can reuse.</dd>
+            </dl>
+            <ul class="chips" aria-label="Technologies"><li>C#</li><li>.NET</li><li>Apache Kafka</li><li>TLS</li><li>xUnit</li></ul>
+          </article>
+
+          <article class="case panel reveal">
+            <div class="case-top"><span class="case-idx" aria-hidden="true"></span><span class="case-tag">Full-stack · Tech lead</span></div>
+            <h3>A scheduling module, end to end</h3>
+            <p class="case-hook">A flagship customer needed schedules that could be published, recalculated and hand-tuned — without one person's edits silently overwriting another's.</p>
+            <dl class="case-body">
+              <dt>Built</dt><dd>Led delivery across 20+ pull requests in Angular, ASP.NET Core and SQL Server: schedule publishing, recalculation that preserves manual edits, optimistic concurrency control, and a REST integration with an external reservation system.</dd>
+              <dt>Result</dt><dd>Planners recalculate freely and keep their adjustments; conflicting edits are caught instead of lost.</dd>
+            </dl>
+            <ul class="chips" aria-label="Technologies"><li>Angular</li><li>ASP.NET Core</li><li>SQL Server</li><li>REST</li></ul>
+          </article>
+
+          <article class="case case-metric panel reveal">
+            <div class="case-top"><span class="case-idx" aria-hidden="true"></span><span class="case-tag">Performance</span></div>
+            <h3><span class="metric" aria-hidden="true"><s>10s+</s> <i>→</i> 1–2s</span><span class="sr-only">From over 10 seconds to 1–2 seconds</span></h3>
+            <p class="case-hook">The product's core module took more than ten seconds to load.</p>
+            <dl class="case-body">
+              <dt>Built</dt><dd>Fixed it at the source: SQL Server query optimisation, index tuning, eliminating N+1 query patterns and moving hot paths to Entity Framework Core bulk operations.</dd>
+              <dt>Result</dt><dd>80–90% faster load time on the module everyone works in.</dd>
+            </dl>
+            <ul class="chips" aria-label="Technologies"><li>SQL Server</li><li>EF Core</li><li>Profiling</li></ul>
+          </article>
+
+          <article class="case panel reveal">
+            <div class="case-top"><span class="case-idx" aria-hidden="true"></span><span class="case-tag">Backend · Architecture</span></div>
+            <h3>Rules as configuration, not code</h3>
+            <p class="case-hook">Every port works to its own operating rules. Hard-coding them meant a code change for every new customer.</p>
+            <dl class="case-body">
+              <dt>Built</dt><dd>A configuration-driven rules engine: C# calculators that derive key operational time windows from JSON rule matrices, plus an Angular admin UI with CSV import.</dd>
+              <dt>Result</dt><dd>Behaviour changes per port through configuration instead of releases; covered by four xUnit test suites.</dd>
+            </dl>
+            <ul class="chips" aria-label="Technologies"><li>C#</li><li>JSON rules</li><li>Angular</li><li>xUnit</li></ul>
+          </article>
+
+          <article class="case panel reveal">
+            <div class="case-top"><span class="case-idx" aria-hidden="true"></span><span class="case-tag">Frontend · Client priority</span></div>
+            <h3>An interactive planning grid</h3>
+            <p class="case-hook">One of the three most important features a new client asked for.</p>
+            <dl class="case-body">
+              <dt>Built</dt><dd>An editable Angular data grid with live time recalculation as planners type, time-window validation against operating constraints, and stale-data detection on save.</dd>
+              <dt>Result</dt><dd>Every change shows its knock-on effect immediately, and nobody saves over newer data by accident.</dd>
+            </dl>
+            <ul class="chips" aria-label="Technologies"><li>Angular</li><li>RxJS</li><li>TypeScript</li></ul>
+          </article>
+
+          <article class="case panel reveal">
+            <div class="case-top"><span class="case-idx" aria-hidden="true"></span><span class="case-tag">Cloud · Integration</span></div>
+            <h3>Third-party data, live on the map</h3>
+            <p class="case-hook">A customer wanted an external provider's schedule data inside the product — clean, deduplicated and visible on the live map.</p>
+            <dl class="case-body">
+              <dt>Built</dt><dd>A timer-triggered Azure Function in C# that imports, deduplicates and maps the feed into SQL Server; the Angular map layer; and a client program so the customer could call our REST API directly.</dd>
+              <dt>Result</dt><dd>One owner from scheduled import to the pixel on the map.</dd>
+            </dl>
+            <ul class="chips" aria-label="Technologies"><li>Azure Functions</li><li>C#</li><li>SQL Server</li><li>Angular</li></ul>
+          </article>
+
+          <article class="case case-wide panel reveal">
+            <div class="case-top"><span class="case-idx" aria-hidden="true"></span><span class="case-tag">Operations · Ownership</span></div>
+            <h3>Releases and a major go-live</h3>
+            <p class="case-hook">Shipping is part of the feature. I own it.</p>
+            <dl class="case-body">
+              <dt>Built</dt><dd>90+ versioned builds in 18 months. Led UAT and production deployments on Microsoft Azure with database copy, verification and rollback scripts and deployment-slot swaps, and joined live customer calls through a major go-live.</dd>
+              <dt>Result</dt><dd>Stayed on call the following week, resolving production issues as they surfaced.</dd>
+            </dl>
+            <ul class="chips" aria-label="Technologies"><li>Azure App Service</li><li>Deployment slots</li><li>SQL Server</li><li>Release management</li></ul>
+          </article>
+        </div>
+
+        <div class="also panel reveal">
+          <h3><span class="s-a">Side loot</span><span class="s-r">Also logged</span><span class="s-e">Also on the record</span><span class="s-t">git log --oneline --more</span></h3>
+          <ul>
+            <li><b>Security hardening</b> — moved password hashing to PBKDF2-SHA256 (100,000 iterations), reduced sensitive-data exposure across the API and enforced server-side role-based access control.</li>
+            <li><b>Caching &amp; sessions</b> — introduced a distributed caching abstraction (in-memory and external data-grid providers) and moved sessions server-side behind custom authentication middleware.</li>
+            <li><b>Quality</b> — several hundred xUnit unit and integration tests, including API-contract and database-mapping snapshot tests, plus 20+ QA guides with mock-data scripts.</li>
+            <li><b>Cross-team</b> — a multi-year programme with a European engineering team: 190+ pull requests across API and web client.</li>
+            <li><b>Leadership</b> — technical design for new features, phased design proposals, pull-request reviews and mentoring.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ EXPERIENCE -->
+    <section id="experience" class="section" aria-labelledby="exp-h">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">03</span>
+          <h2 id="exp-h"><span class="s-a">Quest log</span><span class="s-r">Voyage log</span><span class="s-e">Experience</span><span class="s-t">git log --career</span></h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="tl-item tl-now reveal">
+            <div class="tl-when"><span>Aug 2020 — now</span></div>
+            <div class="tl-body panel">
+              <h3>Senior Software Developer</h3>
+              <p class="tl-org">Wärtsilä <span>(formerly Portlink)</span></p>
+              <p>Port management SaaS used by port authorities worldwide. Top-5 contributor to both the .NET API and the Angular client: 2,300+ commits and 500+ merged pull requests.</p>
+              <ul>
+                <li>Lead technical design for new features and review and mentor across the team.</li>
+                <li>Built the real-time Kafka integration layer, the configuration-driven rules engine and a flagship scheduling module.</li>
+                <li>Own releases and production deployments on Azure, including a major customer go-live and its on-call week.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-when"><span>Sep 2019 — May 2020</span></div>
+            <div class="tl-body panel">
+              <h3>Software Engineer</h3>
+              <p class="tl-org">Jackpot Digital Inc.</p>
+              <ul>
+                <li>Owned Java REST APIs, SQL stored procedures and an Angular/TypeScript web app for a new project; cut load time by 60%.</li>
+                <li>Worked on the WPF game client in C#/.NET and took part in every step of the Jenkins-based delivery process.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-when"><span>2015 — 2018</span></div>
+            <div class="tl-body panel">
+              <h3>BSc, Computing Science</h3>
+              <p class="tl-org">Simon Fraser University · Dean's Honour Roll</p>
+              <p>Graphics, multimedia and animation; data structures and algorithms; project courses building web applications.</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-when"><span>Jan — Apr 2017</span></div>
+            <div class="tl-body panel">
+              <h3>Software Developer Co-op</h3>
+              <p class="tl-org">Colligo Networks Inc.</p>
+              <p>Built features, fixed defects and wrote NUnit tests in C#/.NET in an Agile team using Git, JIRA and TeamCity CI.</p>
+            </div>
+          </li>
+          <li class="tl-item reveal">
+            <div class="tl-when"><span>2010 — 2014</span></div>
+            <div class="tl-body panel">
+              <h3>Bachelor of Business Administration</h3>
+              <p class="tl-org">Jilin University</p>
+              <p>Where the habit of asking "what does the customer actually need?" started.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================ SKILLS -->
+    <section id="skills" class="section alt" aria-labelledby="skills-h">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">04</span>
+          <h2 id="skills-h"><span class="s-a">Inventory</span><span class="s-r">Instrument panel</span><span class="s-e">Toolkit</span><span class="s-t">cat skills.json</span></h2>
+          <p class="sec-sub">Only what I use now and can be questioned on in depth.</p>
+        </header>
+
+        <div class="skill-grid">
+          <div class="skill panel reveal">
+            <h3>Languages</h3>
+            <ul class="chips"><li>C#</li><li>TypeScript</li><li>JavaScript</li><li>SQL (T-SQL)</li></ul>
+          </div>
+          <div class="skill panel reveal">
+            <h3>Backend &amp; data</h3>
+            <ul class="chips"><li>.NET</li><li>ASP.NET Core Web API</li><li>Entity Framework Core</li><li>SQL Server</li><li>REST APIs</li><li>Apache Kafka</li></ul>
+          </div>
+          <div class="skill panel reveal">
+            <h3>Frontend</h3>
+            <ul class="chips"><li>Angular</li><li>RxJS</li><li>HTML5</li><li>CSS3</li></ul>
+          </div>
+          <div class="skill panel reveal">
+            <h3>Cloud &amp; tooling</h3>
+            <ul class="chips"><li>Azure App Service</li><li>Azure Functions</li><li>Git</li><li>GitHub</li><li>xUnit</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ PROJECTS -->
+    <section id="projects" class="section" aria-labelledby="proj-h">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">05</span>
+          <h2 id="proj-h"><span class="s-a">Side quests</span><span class="s-r">Off-duty sorties</span><span class="s-e">Side projects</span><span class="s-t">ls ~/side-projects</span></h2>
+          <p class="sec-sub">Things I build on my own time — lately, developer tools.</p>
+        </header>
+
+        <div class="side-grid">
+          <article class="side panel reveal">
+            <p class="side-meta"><span>2026</span><span>TypeScript · Node.js CLI</span></p>
+            <h3>Vibe Deploy</h3>
+            <p>A command-line tool you run in your project folder. It reads the code, works out what the app needs — hosting, database, payments, file storage, email — sets each service up and puts the app online, explaining every step in plain English.</p>
+            <a class="link" href="https://github.com/QKid1412/easy-deploy-webapp" target="_blank" rel="noopener">Source on GitHub <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="side panel reveal">
+            <p class="side-meta"><span>2026</span><span>Python · CLI + web UI</span></p>
+            <h3>Git Contribution Analyzer</h3>
+            <p>Turns years of commit history across several repositories into a portfolio report — HTML, Markdown and JSON. It reads commit metadata only, never source code, so nothing it says is a guess. 113 tests.</p>
+            <a class="link" href="https://github.com/QKid1412/GitHistorySummarizer" target="_blank" rel="noopener">Source on GitHub <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+
+        <div class="archive" id="archive">
+          <h3 class="archive-h reveal"><span class="s-a">Retro vault · 2016–2018</span><span class="s-r">Archived signals · 2016–2018</span><span class="s-e">Early work, 2016–2018</span><span class="s-t">ls ~/archive/2016-2018</span></h3>
+          <ul class="archive-grid">
+            <li class="arc panel reveal">
+              <img src="img/archive/flappy-rocket.webp" alt="Flappy Rocket game screen" width="640" height="480" loading="lazy" decoding="async">
+              <div class="arc-body">
+                <h4>Flappy Rocket</h4>
+                <p>A side-scrolling rocket game with pause and restart, in C++ and OpenGL. Its remaster is hidden on this page.</p>
+                <p class="arc-links"><a href="https://github.com/QKid1412/CPPProj" target="_blank" rel="noopener">Code</a><a href="https://www.dropbox.com/s/9sa79zrzu6j226y/FlappyRocket.zip?dl=0" target="_blank" rel="noopener">Download</a><button type="button" class="linklike" data-play>Play remaster</button></p>
+              </div>
+            </li>
+            <li class="arc panel reveal">
+              <img src="img/archive/kinematics.webp" alt="Character rig used for the kinematics animation" width="640" height="480" loading="lazy" decoding="async">
+              <div class="arc-body">
+                <h4>Forward &amp; inverse kinematics</h4>
+                <p>A running cycle with forward kinematics and a four-joint arm reaching for a ball with inverse kinematics. C++.</p>
+                <p class="arc-links"><a href="https://youtu.be/Mdi5pNvx6eg" target="_blank" rel="noopener">Video</a><a href="https://github.com/QKid1412/AnimationCourse" target="_blank" rel="noopener">Code</a></p>
+              </div>
+            </li>
+            <li class="arc panel reveal">
+              <img src="img/archive/draw-guess.webp" alt="Draw and Guess multiplayer web app" width="640" height="480" loading="lazy" decoding="async">
+              <div class="arc-body">
+                <h4>Draw &amp; Guess</h4>
+                <p>A real-time multiplayer drawing game. Node.js, Express, Socket.IO and MongoDB in an MVC structure. Group project.</p>
+                <p class="arc-links"><a href="https://youtu.be/osG_Gogb4MY" target="_blank" rel="noopener">Video</a></p>
+              </div>
+            </li>
+            <li class="arc panel reveal">
+              <img src="img/archive/image-to-sound.webp" alt="Image to sound converter interface" width="640" height="480" loading="lazy" decoding="async">
+              <div class="arc-body">
+                <h4>Image → sound</h4>
+                <p>Reads images or video and turns them into audio. Java with OpenCV for the image processing and a hand-built GUI.</p>
+                <p class="arc-links"><a href="https://youtu.be/NQhgKpe-PUU" target="_blank" rel="noopener">Video</a></p>
+              </div>
+            </li>
+            <li class="arc panel reveal">
+              <img src="img/archive/game-2048.webp" alt="2048 game built with Angular" width="640" height="480" loading="lazy" decoding="async">
+              <div class="arc-body">
+                <h4>2048, with explosions</h4>
+                <p>2048 in self-taught Angular and TypeScript, with a bomb mechanic added for extra chaos. Served by Express.</p>
+                <p class="arc-links"><span class="retired">Retired with Heroku's free tier</span></p>
+              </div>
+            </li>
+            <li class="arc panel reveal">
+              <img src="img/archive/rails-app.webp" alt="Ruby on Rails group web application" width="640" height="480" loading="lazy" decoding="async">
+              <div class="arc-body">
+                <h4>Rails web app</h4>
+                <p>A group web application in Ruby on Rails with an MVC structure and PostgreSQL.</p>
+                <p class="arc-links"><span class="retired">Retired with Heroku's free tier</span></p>
+              </div>
+            </li>
+          </ul>
+          <p class="archive-note reveal">Bonus level: a <a href="https://www.youtube.com/watch?v=L0w9lFeFSPI" target="_blank" rel="noopener">video tribute to my favourite game series</a>, made for a multimedia course.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CONTACT -->
+    <section id="contact" class="section alt contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">06</span>
+          <h2 id="contact-h"><span class="s-a">Continue?</span><span class="s-r">Open a channel</span><span class="s-e">Say hello</span><span class="s-t">./contact.sh</span></h2>
+        </header>
+        <div class="contact-grid reveal">
+          <div>
+            <p class="big">The quickest way to reach me is email. Engineering questions, collaboration ideas and game recommendations are all welcome.</p>
+            <div class="countdown s-a" aria-hidden="true">CONTINUE? <b id="countdown">9</b></div>
+          </div>
+          <ul class="contact-links">
+            <li>
+              <a class="contact-link panel" href="mailto:amberqi1123@gmail.com">
+                <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>
+                <span><b>Email</b><span>amberqi1123@gmail.com</span></span>
+              </a>
+              <button type="button" class="icon-btn copy-btn" data-copy="amberqi1123@gmail.com" aria-label="Copy email address"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button>
+            </li>
+            <li>
+              <a class="contact-link panel" href="https://www.linkedin.com/in/amber-qi-119b03132/" target="_blank" rel="noopener">
+                <svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                <span><b>LinkedIn</b><span>in/amber-qi</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-link panel" href="https://github.com/QKid1412" target="_blank" rel="noopener">
+                <svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>
+                <span><b>GitHub</b><span>QKid1412</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© <span id="year">2026</span> Amber Qi. Hand-built with HTML, CSS and plain JavaScript — four skins, no framework.</p>
+      <p class="hint">Psst: <kbd>↑</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><kbd>←</kbd><kbd>→</kbd><kbd>B</kbd><kbd>A</kbd></p>
+      <a href="#top" class="link">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============================================================ GAME -->
+  <dialog id="game" aria-labelledby="game-title">
+    <div class="game-head">
+      <h2 id="game-title">Flappy Rocket <small>remastered</small></h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close game"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <canvas id="game-canvas" width="480" height="320">Flappy Rocket: tap or press space to fly between asteroid columns.</canvas>
+    <div class="game-foot">
+      <p>Space, ↑ or tap to thrust · Esc to quit</p>
+      <p class="mono">Score <b id="g-score">0</b> · Best <b id="g-best">0</b></p>
+    </div>
+  </dialog>
+
+  <div class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/app.js" defer></script>
 </body>
-
 </html>
