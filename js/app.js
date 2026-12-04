@@ -439,6 +439,10 @@
           line('Off the clock: video games, basketball, cooking, books, films.');
         } else if (arg === 'experience.log') {
           line('2020-08..now   Senior Software Developer   Wärtsilä (formerly Portlink)', 'ln-acc');
+          line('  2026  Kafka layer · go-live release lines · real-time editing (SignalR) · env replica');
+          line('  2024  notification rules · field configuration · caching · server-side sessions');
+          line('  2022  client programmes · dynamic forms · Angular 9→13 · time-chaining logic');
+          line('  2020  interactive Leaflet map · credentials portal');
           line('2019-09..2020-05  Software Engineer        Jackpot Digital');
           line('2015..2018     BSc Computing Science       Simon Fraser University');
           line('2017-01..04    Software Developer Co-op    Colligo Networks');

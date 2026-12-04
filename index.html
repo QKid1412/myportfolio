@@ -212,9 +212,9 @@
       <div class="wrap">
         <ul class="stats">
           <li><b data-count="7">7</b><b>+</b><span>years shipping enterprise software</span></li>
-          <li><b data-count="2300">2,300</b><b>+</b><span>commits to a global SaaS platform</span></li>
-          <li><b data-count="500">500</b><b>+</b><span>merged pull requests</span></li>
-          <li><b data-count="90">90</b><b>+</b><span>versioned releases in 18 months</span></li>
+          <li><b data-count="3100">3,100</b><b>+</b><span>commits to a global SaaS platform</span></li>
+          <li><b data-count="700">700</b><b>+</b><span>pull requests</span></li>
+          <li><b data-count="95">95</b><b>+</b><span>releases cut</span></li>
         </ul>
       </div>
 
@@ -311,13 +311,13 @@
 
           <article class="case panel reveal">
             <div class="case-top"><span class="case-idx" aria-hidden="true"></span><span class="case-tag">Frontend · Client priority</span></div>
-            <h3>An interactive planning grid</h3>
+            <h3>A versioned planning board</h3>
             <p class="case-hook">One of the three most important features a new client asked for.</p>
             <dl class="case-body">
-              <dt>Built</dt><dd>An editable Angular data grid with live time recalculation as planners type, time-window validation against operating constraints, and stale-data detection on save.</dd>
-              <dt>Result</dt><dd>Every change shows its knock-on effect immediately, and nobody saves over newer data by accident.</dd>
+              <dt>Built</dt><dd>Taken from mock-up to live data in under two weeks: draft and published versions, role-based access, recalculation that marks manual entries, unsaved-change guards, and live updates over SignalR when someone else edits.</dd>
+              <dt>Result</dt><dd>Planners work on a draft, see each knock-on effect immediately, and publish only when ready, without overwriting a colleague's changes.</dd>
             </dl>
-            <ul class="chips" aria-label="Technologies"><li>Angular</li><li>RxJS</li><li>TypeScript</li></ul>
+            <ul class="chips" aria-label="Technologies"><li>Angular</li><li>ASP.NET Core</li><li>SignalR</li><li>TypeScript</li></ul>
           </article>
 
           <article class="case panel reveal">
@@ -336,7 +336,7 @@
             <h3>Releases and a major go-live</h3>
             <p class="case-hook">Shipping is part of the feature. I own it.</p>
             <dl class="case-body">
-              <dt>Built</dt><dd>90+ versioned builds in 18 months. Led UAT and production deployments on Microsoft Azure with database copy, verification and rollback scripts and deployment-slot swaps, and joined live customer calls through a major go-live.</dd>
+              <dt>Built</dt><dd>95+ releases cut, including eight release branches I owned through a major go-live. Led UAT and production deployments on Microsoft Azure with database copy, verification and rollback scripts and deployment-slot swaps, and joined live customer calls during the launch.</dd>
               <dt>Result</dt><dd>Stayed on call the following week, resolving production issues as they surfaced.</dd>
             </dl>
             <ul class="chips" aria-label="Technologies"><li>Azure App Service</li><li>Deployment slots</li><li>SQL Server</li><li>Release management</li></ul>
@@ -366,16 +366,57 @@
 
         <ol class="timeline">
           <li class="tl-item tl-now reveal">
-            <div class="tl-when"><span>Aug 2020 — now</span></div>
+            <div class="tl-when"><span>Aug 2020 — now</span><span class="tl-dur">6+ years</span></div>
             <div class="tl-body panel">
               <h3>Senior Software Developer</h3>
               <p class="tl-org">Wärtsilä <span>(formerly Portlink)</span></p>
-              <p>Port management SaaS used by port authorities worldwide. Top-5 contributor to both the .NET API and the Angular client: 2,300+ commits and 500+ merged pull requests.</p>
-              <ul>
-                <li>Lead technical design for new features and review and mentor across the team.</li>
-                <li>Built the real-time Kafka integration layer, the configuration-driven rules engine and a flagship scheduling module.</li>
-                <li>Own releases and production deployments on Azure, including a major customer go-live and its on-call week.</li>
+              <p>Port management SaaS used by port authorities worldwide. Over six years I went from building pieces of the interactive map to leading features end to end, owning release lines through a major go-live, and bringing the platform its first event-streaming and caching layers.</p>
+
+              <ul class="tl-figs" aria-label="Contribution in numbers">
+                <li><b>3,100+</b><span>commits</span></li>
+                <li><b>700+</b><span>pull requests</span></li>
+                <li><b>95+</b><span>releases cut</span></li>
+                <li><b>Top 5</b><span>contributor</span></li>
               </ul>
+
+              <ol class="eras">
+                <li>
+                  <p class="era-when">2020 – 2021<span>Maps &amp; portals</span></p>
+                  <div class="era-body">
+                    <p>Built core parts of the interactive Leaflet map: live ship-position layers with grouping and tooltips, route planning with time-based history, measuring and query tools, KML import, animated weather charts, and geometry that survives crossing the date line.</p>
+                    <p>Then an external-user portal for managing personnel credentials and exemptions, with expiry tracking and highlighting across its grids.</p>
+                  </div>
+                </li>
+                <li>
+                  <p class="era-when">2022 – 2023<span>Clients &amp; upgrades</span></p>
+                  <div class="era-body">
+                    <p>Delivered features on several client deployment branches at the same time, including a third and a half of all commits on two of them.</p>
+                    <p>Built a dynamic-form base so new application types became configuration rather than new screens. Carried the Angular upgrades from version 9 through 13.</p>
+                    <p>Wrote the time-chaining logic that keeps arrival, docking and departure estimates consistent and pushes each change through to dependent service orders, plus notifications sent exactly 24 hours before arrival.</p>
+                  </div>
+                </li>
+                <li>
+                  <p class="era-when">2024 – 2025<span>Platform features</span></p>
+                  <div class="era-body">
+                    <p>Public schedule and line-up pages. A data-driven field configuration system that replaced hard-coded edit forms, with the migration scripts to move existing data.</p>
+                    <p>A notification-rules engine with SMS and email providers, recipient groups and multilingual labels. Compliance checks with checklist rules ported to C#.</p>
+                    <p>A distributed caching layer, and user sessions moved to server-side storage.</p>
+                  </div>
+                </li>
+                <li>
+                  <p class="era-when">2026<span>Integration &amp; go-live</span></p>
+                  <div class="era-body">
+                    <p>The Kafka integration layer, and a flagship scheduling module with permissions, a status workflow, operational quotas and an external reservation-system integration.</p>
+                    <p>Owned eight release branches through a major go-live, authoring 85% to 100% of each one.</p>
+                    <p>Real-time concurrent-editing notifications over SignalR, with idle detection. A versioned planning board that a new client ranked among its top three requests.</p>
+                    <p>A replica of the client's environment, with WireMock stubs for six external services, so releases can be rehearsed away from production.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <p class="tl-how"><b>How I work:</b> a design write-up, QA test guide and tested-cases record for each feature; AI-assisted review on every pull request; post-deploy verification and database-copy scripts for each release; and pull-request reviews and mentoring across the team, including a multi-year programme with a European engineering team.</p>
+
+              <ul class="chips" aria-label="Technologies used in this role"><li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>EF Core</li><li>SQL Server</li><li>Apache Kafka</li><li>SignalR</li><li>Azure</li><li>Angular 9 → 21</li><li>RxJS</li><li>Kendo UI</li><li>Leaflet</li><li>xUnit</li><li>WireMock</li></ul>
             </div>
           </li>
           <li class="tl-item reveal">
@@ -433,15 +474,15 @@
           </div>
           <div class="skill panel reveal">
             <h3>Backend &amp; data</h3>
-            <ul class="chips"><li>.NET</li><li>ASP.NET Core Web API</li><li>Entity Framework Core</li><li>SQL Server</li><li>REST APIs</li><li>Apache Kafka</li></ul>
+            <ul class="chips"><li>.NET</li><li>ASP.NET Core Web API</li><li>Entity Framework Core</li><li>SQL Server</li><li>REST APIs</li><li>Apache Kafka</li><li>SignalR</li></ul>
           </div>
           <div class="skill panel reveal">
             <h3>Frontend</h3>
-            <ul class="chips"><li>Angular</li><li>RxJS</li><li>HTML5</li><li>CSS3</li></ul>
+            <ul class="chips"><li>Angular</li><li>RxJS</li><li>Kendo UI</li><li>Leaflet</li><li>HTML5</li><li>CSS3</li></ul>
           </div>
           <div class="skill panel reveal">
             <h3>Cloud &amp; tooling</h3>
-            <ul class="chips"><li>Azure App Service</li><li>Azure Functions</li><li>Git</li><li>GitHub</li><li>xUnit</li></ul>
+            <ul class="chips"><li>Azure App Service</li><li>Azure Functions</li><li>Git</li><li>GitHub</li><li>xUnit</li><li>WireMock</li></ul>
           </div>
           <div class="skill panel reveal">
             <h3>Side-project stack</h3>
